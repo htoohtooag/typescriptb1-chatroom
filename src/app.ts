@@ -142,7 +142,7 @@ newnameform.addEventListener('submit', (e: Event) => {
     messageuiObj.clearli();
     chatroomObj.updateRoom('general');
     chatroomObj.getChats(data => messageuiObj.renderli(data))
-    roomtitle.textContent = "General"
+    roomtitle.textContent = "General    "
 });
 
 
