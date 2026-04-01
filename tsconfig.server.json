@@ -1,0 +1,177 @@
+{
+  "compilerOptions": {
+    "target": "es6",                                  /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */
+    "module": "nodenext",                                /* Specify what module code is generated. */ 
+    "moduleResolution": "nodenext",
+    "rootDir": "./src-server",                                  /* Specify the root folder within your source files. */
+    "outDir": "./dist-server",                                   /* Specify an output folder for all emitted files. */
+    "removeComments": true,                           /* Disable emitting comments. */
+    "noEmitOnError": false,                            /* Disable emitting files if any type checking errors are reported. */
+    "esModuleInterop": true,                             /* Emit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility. */
+    "forceConsistentCasingInFileNames": true,            /* Ensure that casing is correct in imports. */
+    "strict": true,                                      /* Enable all strict type-checking options. */
+    "skipLibCheck": true,                                 /* Skip type checking all .d.ts files. */
+  }, 
+  "include": ["src-server/**/*.ts"] 
+}
+
+// ** mean folder can be there any or not and then *.ts have to ts file
+// in that we add include  (only work include files)
+// we have config.json is two file server and client 
+// withotu include it will compile both server and client (so there is more file as we expect )
+
+// in that undline client we use nodenxt 
+// nodenext => in server we install express and etc in node then use back import in 
+// that why server writing style is not same with client 
+
+// -------------------------------------------------------------------------------------------
+
+// => ES6 vs ESNext ?  
+
+//? ES6 = ECMAScript 2015  JS fixed Version 
+// ES6 features 
+// let, const 
+// arrow function 
+// class 
+// template string 
+// arr/obj destructuring 
+// module (import/export)
+// promises  
+
+
+//? EsNext = Lastest JavaScript Version (Note: EsNext is not mean for JavaScript version ) 
+// it's mean JS Language Specification for furture version (all the js updated next version features are supported and included) 
+
+// Example  
+// const user = {
+//   name: "Su Su",
+//   address: {
+//     city: "Yangon"
+//   }
+// } 
+// console.log(user.address.city)  // ES2015  
+// console.log(user?.address?.city)  // ES2020 fature (optional chaning) 
+
+// That why we use esnext (we does not need to change version just can write fully and freely )
+
+// -------------------------------------------------------------------------------------------
+ 
+
+//? NodeNext = it's not JavaScript Version. 
+// Node.js's Rule (ESM/CJS rules) -> es module , commonjs (.mjs. .cjs extension rules) 
+
+// Typescript mode can handle for ESModule (import/export) and CommonJS (nodejs project) 
+
+
+// Feature         ES6(ES2015)              ESNext                       NodeNext 
+// Meaning         ECMAScript 2015          Lasted Javascript            Node.ja moudle resolution
+// Release         Fixed Version(2015)      Always newest spect          Follows Node.js rules 
+// Usage           Browser / General js     Morden JS enviroments        Node.js backend projects 
+// Syntax          limited (ES2015)         All latest JS features       import / require resolution 
+// TypeScript      target option            target/module option         moudle & moduleResolution       
+
+
+// -------------------------------------------------------------------------------------------
+
+
+//? Module Resolution 
+
+//eg1 
+// import express from "express";
+
+// 1.go and find node_modules/express folder 
+// 2. look  package.json 
+// 3. main file (load)
+// that each step hwo going is call module resolution 
+
+
+//eg2. 
+// import  { AIClient } from "./openClient.js" 
+
+// 1. look current folder 
+// 2. exits or find openClient.js 
+// 3. if exits (load)
+// that also call "module Resolution"
+
+// -------------------------------------------------------------------------------------------
+
+
+//? Follow Node.js rules 
+
+// just compile as follow "module loading rules" 
+
+//*Rule1 
+// package.json 
+// {
+//   "type": "module"
+// } 
+// import express from "express"
+
+// const express = require("express") //if we do not give type moudle (will work with common as we know)
+
+//* Rule2 
+// file extension rules  
+
+// import  { AIClient } from "./openClient.js" 
+// can't remove .js extension  
+// if we give "./openClient" //! Error (that is call nodejs rules) 
+
+// Rule 3 .mjs / .cjs 
+// filename.mjs = ES Module 
+// filename.cjs = CommonJS 
+
+
+//=> Import / require resolution
+// 1. CommonJS 
+// const express = require("express")
+// module.exports = app; 
+
+// 2. Es Module 
+// import expres from "express"
+// export default app;
+
+//=> if we give NodeNext we can use that all in one file or smt (we call import resolution)
+// import express from "express"
+// const fs = require('fs')
+
+// -------------------------------------------------------------------------------------------
+
+//?> Module & ModuleRsolution 
+
+// moduel is how to generate from Typescript to JavaScript output 
+//eg 
+// {
+//   "module": "NodeNext"
+// }
+// output: 
+// import express from "express"; 
+
+
+//eg 
+// {
+//   "module": "CommonJs"
+// }
+// output: 
+// const express = require("express")
+
+
+// -------------------------------------------------------------------------------------------
+
+//? => ModuleResolution 
+
+// eg: ( follow NodeNext Rules)
+// {
+//   "moduleResolution": "NodeNext" // Resoltion works will work NodeNext style
+// }
+
+ 
+// eg: (follow webpack  / vite / esbuild)
+// {
+//   "moduleResolution": "bundler" // Resoltion works will work NodeNext style
+// } 
+
+// Bunder mode 
+// import { AIClient } from "./openaiClient" 
+// ok if not .js 
+
+// -------------------------------------------------------------------------------------------

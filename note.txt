@@ -83,3 +83,98 @@ Click Create Project > Continue  > Continue
 
 => Install DateFns 
   
+    - npm install date-fns --save 
+
+-------------------------------- 
+
+=> Deploy on render.com
+
+new > static sitte  
+Public directroy = ./ 
+
+=> Give domain access
+
+Firebase > Authentication > Settings > Authorized domain > add you domain eg:https://typescriptb1-chatroom.onrender.com
+
+
+-------------------------------------------------- 
+
+=> Install Experss 
+    https://www.npmjs.com/package/express
+    - npm install express
+
+----------------------------------------------------------- 
+
+=> Install Openai 
+   https://platform.openai.com/docs/quickstart 
+   - npm  install openai
+
+------------------------------------------------------------ 
+
+=> Install env 
+  https://www.npmjs.com/package/dotenv 
+  - npm i dotenv
+
+------------------------------------------------------------ 
+
+=> Chooose only one as you like (rn lets choose ws)
+=> Install Websocket 
+    https://www.npmjs.com/package/websocket 
+    - npm i websocket
+
+=> Install ws 
+    https://www.npmjs.com/package/ws 
+    - npm i ws 
+
+
+npm i express openai dotenv ws 
+
+------------------------------------------------------------ 
+
+
+=> Install Bootstrap   
+  (i) Install 
+    - https://www.npmjs.com/package/bootstrap
+    - npm i bootstrap 
+
+    - https://www.npmjs.com/package/@popperjs/core
+    - npm i @popperjs/core  
+
+    - npm install bootstrap @popperjs/core 
+
+  (ii) Config 
+    src-client/app.ts 
+    src-client/appimg.ts 
+
+    import "bootstrap"  
+    import "bootstrap/dist/css/bootstrip.min.css"
+ 
+  (iii) call css loader (important)   
+    - https://www.npmjs.com/package/css-loader 
+    - npm install --save-dev style-loader
+    - npm install --save-dev css-loader
+
+    => webpack.config.js  (add that to that rules)
+       {
+        test: /\.css$/i,
+        use: ["style-loader", "css-loader"],
+      },
+
+
+=> FontAwesome Install 
+    (i) Install 
+      - https://www.npmjs.com/package/@fortawesome/fontawesome-free 
+      - npm i --save @fortawesome/fontawesome-free 
+
+    (ii) config 
+      - src-client/app.ts 
+      - src-client/appimg.ts 
+
+      import "@fortawesome/fontawesome-free/css/all.min.css"; 
+
+    (iii) 
+      => webpack.config.js 
+           {
+                test: /\.(woff|woff2|eot|ttf|otf)$/i,
+                type: "asset/resource"
+            }
